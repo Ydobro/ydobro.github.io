@@ -1,7 +1,9 @@
-@import url(/src/fonts/impact/stylesheet.css);
+@use '../fonts/impact/stylesheet.css';
 
-@import 'base';
+@use 'base';
 
-@import 'layout';
+@use 'layout';
 
-@import 'intro', 'about', 'skills';
+@use 'intro';
+@use 'about';
+@use 'skills';

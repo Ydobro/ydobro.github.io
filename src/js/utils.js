@@ -1,3 +1,6 @@
+import imagesLoaded from 'imagesloaded'
+import WebFont from 'webfontloader'
+
 /**
  * The function `preloadFonts` is a JavaScript function that preloads custom fonts using the WebFont
  * API.

@@ -1,13 +1,16 @@
 .skills-cube-list {
   --cube-size: 170px;
   --gap: 5px;
-  --limit-in-row: 4;
 
   display: grid;
-  grid-template-columns: repeat(auto-fill, var(--cube-size));
-  justify-content: center;
-  max-width: calc(var(--cube-size) * var(--limit-in-row) + (var(--limit-in-row) - 1) * var(--gap));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: calc(var(--cube-size) * 2 + var(--gap));
   margin-inline: auto;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(4, var(--cube-size));
+    max-width: calc(var(--cube-size) * 4 + var(--gap) * 3);
+  }
 
   gap: var(--gap);
   margin-top: 3rem;
@@ -20,18 +23,14 @@
   --back-side-transform-origin: center;
 
   position: relative;
-  width: var(--cube-size);
-  height: var(--cube-size);
-  perspective: 300px;
-  transform-origin: 50% 50% calc(var(--cube-size) / 2);
+  text-align: center;
 
   &__view {
-    position: absolute;
-    inset: 0;
+    position: relative;
+    aspect-ratio: 1;
     pointer-events: none;
     transform-style: preserve-3d;
     transform-origin: 50% 50% calc(var(--cube-size) / 2 * -1);
-    will-change: transform;
     animation: 200ms ease-out 0ms 1 normal forwards;
     animation-name: var(--view-animation-name);
     animation-play-state: var(--view-animation-play-state);
@@ -58,7 +57,8 @@
 
     &--front {
       svg {
-        width: calc(var(--cube-size) / 1.7);
+        width: min(60%, 100px);
+        margin-inline: auto;
         filter: drop-shadow(1px 1px 1px rgba(#000, 0.8));
       }
     }
@@ -73,12 +73,23 @@
   }
 
   &__title {
+    font-weight: 600;
+    padding: 0.3rem 0.25rem 0.65rem;
+    overflow-wrap: anywhere;
+  }
+
+  &__back-title {
     font-weight: bold;
-    font-family: 'Impact';
+    font-family: 'Impact', system-ui, sans-serif;
     font-size: 2rem;
     letter-spacing: 0.5px;
     text-shadow: 2px 2px 1px rgba(#000, 0.75);
     padding: 4px 12px;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+    perspective: 300px;
+    perspective-origin: 50% calc(var(--cube-size) / 2);
   }
 
   /** Mods: */

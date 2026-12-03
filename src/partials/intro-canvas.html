@@ -1,7 +1,17 @@
-<div id="introBackground" class="intro-background">
+<div id="introBackground" class="intro-background" aria-hidden="true">
   <picture class="intro-background__picture">
-    <source srcset="/src/images/intro.webp" type="image/webp" />
-    <img src="/src/images/intro.jpg" alt="" />
+    <source
+      media="(max-width: 540px)"
+      srcset="/src/images/intro-portrait-480.webp 480w, /src/images/intro-portrait-960.webp 960w"
+      sizes="(max-width: 360px) 360px, 100vw"
+      type="image/webp"
+    />
+    <source
+      srcset="/src/images/intro-1280.webp 1280w, /src/images/intro-1920.webp 1920w, /src/images/intro.webp 2880w"
+      sizes="100vw"
+      type="image/webp"
+    />
+    <img src="/src/images/intro.jpg" alt="" fetchpriority="high" />
   </picture>
 
   <canvas class="intro-background__canvas"></canvas>

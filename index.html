@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -37,30 +37,36 @@
         color-scheme: dark;
       }
 
-      /* Page Loader */
-      .js .loading {
-        overflow-x: hidden;
-      }
+      @media (prefers-reduced-motion: no-preference) {
+        .page-reveal::after {
+          content: '';
+          position: fixed;
+          inset: 0;
+          z-index: 1000;
+          background: var(--color-background);
+          pointer-events: none;
+          opacity: 0;
+          visibility: hidden;
+          transition: opacity 350ms ease-out, visibility 0s linear 350ms;
+        }
 
-      .js .loading::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        background: var(--color-background);
-        z-index: 1000;
-        opacity: 1;
-        transition: 0.35s opacity;
-      }
-
-      .js .loading.loaded::before {
-        opacity: 0;
+        .page-reveal.is-loading::after {
+          opacity: 1;
+          visibility: visible;
+          transition: none;
+        }
       }
     </style>
     <script>
-      document.documentElement.className = 'js'
+      if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const page = document.documentElement
+        // Release the cover even if the main script or an asset fails to load.
+        window.setTimeout(() => page.classList.remove('is-loading'), 900)
+        page.classList.add('page-reveal', 'is-loading')
+      }
     </script>
   </head>
-  <body class="loading">
+  <body>
     <main>
       <!-- prettier-ignore -->
       {{> intro }}
